@@ -36,9 +36,8 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Project cards show the screenshot inline. On a wide screen that can hover,
-   it pops up above the card: the shot is taller than the gap under the title,
-   so sitting on the live link would cover the title. Client-site links pop up
-   above the link itself, and stay image-free everywhere else. */
+   the popup's top-right corner sits on the card's top-right corner.
+   Client-site links pop up above the link, and stay image-free everywhere else. */
 .project-preview {
   position: relative;
   width: min(100%, 17.5rem);
@@ -68,8 +67,8 @@ a:focus-visible, button:focus-visible {
   }
 
   .project-card > .project-preview {
-    left: 1.25rem;
-    bottom: calc(100% + 0.4rem);
+    top: 0;
+    right: 0;
     width: min(17.5rem, calc(100% - 2.5rem));
   }
 
