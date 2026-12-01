@@ -172,7 +172,7 @@ export const projects: Project[] = [
       height: 517,
     },
     links: [
-      { label: "Try it", href: "https://mudassarmemon.github.io/Binary-Search-Tree-Visualizer/" },
+      { label: "Live demo", href: "https://mudassarmemon.github.io/Binary-Search-Tree-Visualizer/" },
       { label: "Repo", href: "https://github.com/MudassarMemon/Binary-Search-Tree-Visualizer" },
     ],
   },
