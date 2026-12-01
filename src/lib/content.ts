@@ -18,13 +18,20 @@ export const profile = {
   ] as [string, string][],
 };
 
+export type ProjectPreview = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Sheet = {
   tag: string;
   title: string;
   context: string;
   did: string;
   outcome: string;
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; preview?: ProjectPreview }[];
 };
 
 export const work: Sheet[] = [
@@ -61,8 +68,26 @@ export const work: Sheet[] = [
     did: "Built both in Next.js. Priya Krishna's was designed with my sister, a web designer. For Aliza Abarbanel I set up a Sanity Studio so she edits her own content, wrote handover docs and supported the site after launch.",
     outcome: "Both sites are live, each shipped in under a month.",
     links: [
-      { label: "priyakrishna.me", href: "https://priyakrishna.me/" },
-      { label: "aliza-abarbanel.com", href: "https://aliza-abarbanel.com/" },
+      {
+        label: "priyakrishna.me",
+        href: "https://priyakrishna.me/",
+        preview: {
+          src: "/previews/priya-krishna.webp",
+          alt: "Priya Krishna homepage, with her portrait in a kitchen and a short bio",
+          width: 800,
+          height: 500,
+        },
+      },
+      {
+        label: "aliza-abarbanel.com",
+        href: "https://aliza-abarbanel.com/",
+        preview: {
+          src: "/previews/aliza-abarbanel.webp",
+          alt: "Aliza Abarbanel homepage, with her bio and a portrait outdoors",
+          width: 800,
+          height: 500,
+        },
+      },
     ],
   },
 ];
@@ -90,10 +115,23 @@ export const experience = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  name: string;
+  body: string;
+  links: { label: string; href: string }[];
+  preview?: ProjectPreview;
+};
+
+export const projects: Project[] = [
   {
     name: "Officebook",
     body: "Full-stack social network built from scratch in two weeks. React, Redux, Rails, PostgreSQL, Active Storage on S3. Use the Demo login on the splash page; the free host can take ~30s to wake up.",
+    preview: {
+      src: "/previews/officebook.webp",
+      alt: "Officebook splash page with the logo, a login form, and a Demo User link",
+      width: 800,
+      height: 371,
+    },
     links: [
       { label: "Live demo", href: "https://officebook-1.onrender.com" },
       { label: "Repo", href: "https://github.com/MudassarMemon/Officebook" },
@@ -102,6 +140,12 @@ export const projects = [
   {
     name: "TuneUp",
     body: "MERN app for connecting musicians. I was backend co-lead: Express, MongoDB, JWT auth and Google Maps.",
+    preview: {
+      src: "/previews/tuneup.webp",
+      alt: "TuneUp homepage with the headline Tune up with your local musicians",
+      width: 800,
+      height: 448,
+    },
     links: [
       { label: "Live demo", href: "https://tuneup-twco.onrender.com" },
       { label: "Repo", href: "https://github.com/danielhlee4/TuneUp" },
@@ -110,13 +154,25 @@ export const projects = [
   {
     name: "PLS Mechanical",
     body: "Site for an HVAC contractor, with an Express and Nodemailer contact flow. Deployed on Vercel.",
+    preview: {
+      src: "/previews/pls-mechanical.webp",
+      alt: "PLS Mechanical homepage showing heating, cooling, air quality, repair, and commercial HVAC",
+      width: 800,
+      height: 488,
+    },
     links: [{ label: "Live site", href: "https://pls-mechanical.vercel.app" }],
   },
   {
     name: "Binary Search Tree visualizer",
     body: "Animated inserts and searches in vanilla JavaScript.",
+    preview: {
+      src: "/previews/bst-visualizer.webp",
+      alt: "Binary search tree visualizer with a sample tree and insert, remove, and search controls",
+      width: 800,
+      height: 517,
+    },
     links: [
-      { label: "Try it", href: "https://mudassarmemon.github.io/Binary-Search-Tree-Visualizer/" },
+      { label: "Live demo", href: "https://mudassarmemon.github.io/Binary-Search-Tree-Visualizer/" },
       { label: "Repo", href: "https://github.com/MudassarMemon/Binary-Search-Tree-Visualizer" },
     ],
   },
