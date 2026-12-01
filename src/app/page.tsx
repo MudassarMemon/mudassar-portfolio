@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ExternalLink, SectionHeading, SheetLabel } from "@/components/Ui";
+import { ExternalLink, ProjectTitle, SectionHeading, SheetLabel } from "@/components/Ui";
 import {
   background,
   experience,
@@ -126,8 +126,8 @@ export default function Home() {
           <SectionHeading id="projects" sheet="Sheet 03 / Projects" title="Projects" />
           <div className="grid gap-5 sm:grid-cols-2">
             {projects.map((p) => (
-              <article key={p.name} className="border border-dashed border-line/60 p-5">
-                <h3 className="font-display text-lg font-bold">{p.name}</h3>
+              <article key={p.name} className="project-card border border-dashed border-line/60 p-5">
+                <ProjectTitle name={p.name} href={p.links[0].href} preview={p.preview} />
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.body}</p>
                 <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
                   {p.links.map((l) => (

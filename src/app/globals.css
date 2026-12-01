@@ -34,3 +34,60 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Tooltip under the title. Touch screens (pointer: coarse) get an inline
+   preview instead, so the title link can still be tapped to open the demo. */
+.project-name { position: relative; }
+
+.project-card:hover,
+.project-card:focus-within {
+  position: relative;
+  z-index: 15;
+}
+
+.project-preview {
+  position: absolute;
+  z-index: 16;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  width: min(17.5rem, 100%);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  background: var(--color-ink);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+
+.project-name:hover .project-preview,
+.project-name:has(:focus-visible) .project-preview {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 160ms ease, visibility 0s;
+}
+
+@media (pointer: coarse) {
+  .project-preview {
+    position: relative;
+    z-index: auto;
+    top: auto;
+    left: auto;
+    width: min(100%, 17.5rem);
+    margin-top: 0.75rem;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview,
+  .project-name:hover .project-preview,
+  .project-name:has(:focus-visible) .project-preview {
+    transition: none;
+  }
+}
