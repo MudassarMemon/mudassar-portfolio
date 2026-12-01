@@ -107,9 +107,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="mt-4 font-mono text-xs text-muted">
-            QA Wolf client names omitted for confidentiality.
-          </p>
         </section>
 
         {/* Experience */}
