@@ -91,11 +91,18 @@ export default function Home() {
                   <div><dt className="inline font-semibold text-white">Outcome. </dt><dd className="inline">{w.outcome}</dd></div>
                 </dl>
                 {w.links && (
-                  <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                    {w.links.map((l) => (
-                      <ExternalLink key={l.href} href={l.href}>{l.label}</ExternalLink>
-                    ))}
-                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+                    {w.links.map((l) =>
+                      l.preview ? (
+                        <div key={l.href} className="preview-anchor">
+                          <ExternalLink href={l.href}>{l.label}</ExternalLink>
+                          <ProjectPreview preview={l.preview} />
+                        </div>
+                      ) : (
+                        <ExternalLink key={l.href} href={l.href}>{l.label}</ExternalLink>
+                      ),
+                    )}
+                  </div>
                 )}
               </article>
             ))}

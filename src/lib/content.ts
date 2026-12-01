@@ -18,13 +18,20 @@ export const profile = {
   ] as [string, string][],
 };
 
+export type ProjectPreview = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Sheet = {
   tag: string;
   title: string;
   context: string;
   did: string;
   outcome: string;
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; preview?: ProjectPreview }[];
 };
 
 export const work: Sheet[] = [
@@ -61,8 +68,26 @@ export const work: Sheet[] = [
     did: "Built both in Next.js. Priya Krishna's was designed with my sister, a web designer. For Aliza Abarbanel I set up a Sanity Studio so she edits her own content, wrote handover docs and supported the site after launch.",
     outcome: "Both sites are live, each shipped in under a month.",
     links: [
-      { label: "priyakrishna.me", href: "https://priyakrishna.me/" },
-      { label: "aliza-abarbanel.com", href: "https://aliza-abarbanel.com/" },
+      {
+        label: "priyakrishna.me",
+        href: "https://priyakrishna.me/",
+        preview: {
+          src: "/previews/priya-krishna.webp",
+          alt: "Priya Krishna homepage, with her portrait in a kitchen and a short bio",
+          width: 800,
+          height: 500,
+        },
+      },
+      {
+        label: "aliza-abarbanel.com",
+        href: "https://aliza-abarbanel.com/",
+        preview: {
+          src: "/previews/aliza-abarbanel.webp",
+          alt: "Aliza Abarbanel homepage, with her bio and a portrait outdoors",
+          width: 800,
+          height: 500,
+        },
+      },
     ],
   },
 ];
@@ -89,13 +114,6 @@ export const experience = [
     body: "Plus App Academy's full-stack software engineering program, 2023.",
   },
 ];
-
-export type ProjectPreview = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
 
 export type Project = {
   name: string;

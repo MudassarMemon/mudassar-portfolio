@@ -35,7 +35,8 @@ a:focus-visible, button:focus-visible {
   html { scroll-behavior: auto; }
 }
 
-/* Below md the preview sits in the card. At md and up it is a popup on the live link. */
+/* Project cards: inline below md, popup on the live link at md and up.
+   Client-site links: popup only, and only at md and up. */
 .project-preview {
   position: relative;
   width: min(100%, 17.5rem);
@@ -45,15 +46,17 @@ a:focus-visible, button:focus-visible {
   background: var(--color-ink);
 }
 
-@media (min-width: 48rem) {
-  .project-card { position: relative; }
+.preview-anchor > .project-preview { display: none; }
 
-  .project-preview {
+@media (min-width: 48rem) {
+  .project-card,
+  .preview-anchor { position: relative; }
+
+  .project-card > .project-preview,
+  .preview-anchor > .project-preview {
     position: absolute;
     z-index: 2;
-    left: 1.25rem;
-    bottom: 3rem;
-    width: min(17.5rem, calc(100% - 2.5rem));
+    display: block;
     margin-top: 0;
     opacity: 0;
     visibility: hidden;
@@ -62,13 +65,30 @@ a:focus-visible, button:focus-visible {
     transition: opacity 160ms ease, visibility 0s linear 160ms;
   }
 
+  .project-card > .project-preview {
+    left: 1.25rem;
+    bottom: 3rem;
+    width: min(17.5rem, calc(100% - 2.5rem));
+  }
+
+  .preview-anchor > .project-preview {
+    left: 0;
+    bottom: calc(100% + 0.4rem);
+    width: 17.5rem;
+  }
+
   .project-card:has(.project-live:hover),
-  .project-card:has(.project-live:focus-visible) {
+  .project-card:has(.project-live:focus-visible),
+  article:has(.preview-anchor:hover),
+  article:has(.preview-anchor:has(:focus-visible)) {
+    position: relative;
     z-index: 15;
   }
 
-  .project-card:has(.project-live:hover) .project-preview,
-  .project-card:has(.project-live:focus-visible) .project-preview {
+  .project-card:has(.project-live:hover) > .project-preview,
+  .project-card:has(.project-live:focus-visible) > .project-preview,
+  .preview-anchor:hover > .project-preview,
+  .preview-anchor:has(:focus-visible) > .project-preview {
     opacity: 1;
     visibility: visible;
     z-index: 16;
@@ -78,8 +98,12 @@ a:focus-visible, button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .project-preview,
-  .project-card:has(.project-live:hover) .project-preview,
-  .project-card:has(.project-live:focus-visible) .project-preview {
+  .project-card > .project-preview,
+  .preview-anchor > .project-preview,
+  .project-card:has(.project-live:hover) > .project-preview,
+  .project-card:has(.project-live:focus-visible) > .project-preview,
+  .preview-anchor:hover > .project-preview,
+  .preview-anchor:has(:focus-visible) > .project-preview {
     transition: none;
   }
 }
