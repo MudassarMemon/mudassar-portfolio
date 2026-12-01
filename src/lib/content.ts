@@ -71,7 +71,7 @@ export const experience = [
   {
     dates: "Apr 2024 – Sep 2026",
     role: "Software QA Engineer II · QA Wolf",
-    body: "Wrote and maintained roughly 600 Playwright end-to-end tests in TypeScript across about 60 client SaaS apps. Promoted from QA Engineer I in Oct 2024. Led technical onboarding for about seven client engineering teams and mentored four QA engineers.",
+    body: "Wrote and maintained roughly 600 Playwright end-to-end tests in TypeScript across about 60 client SaaS apps. Promoted from Software QA Engineer I in Oct 2024. Led technical onboarding for about seven client engineering teams and mentored four QA engineers.",
   },
   {
     dates: "Jul 2023 – Present",
