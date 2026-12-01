@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ExternalLink, ProjectTitle, SectionHeading, SheetLabel } from "@/components/Ui";
+import { ExternalLink, ProjectPreview, SectionHeading, SheetLabel } from "@/components/Ui";
 import {
   background,
   experience,
@@ -127,11 +127,19 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-2">
             {projects.map((p) => (
               <article key={p.name} className="project-card border border-dashed border-line/60 p-5">
-                <ProjectTitle name={p.name} href={p.links[0].href} preview={p.preview} />
+                <h3 className="font-display text-lg font-bold">{p.name}</h3>
+                {p.preview && <ProjectPreview preview={p.preview} />}
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{p.body}</p>
                 <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                  {p.links.map((l) => (
-                    <ExternalLink key={l.href} href={l.href} label={`${l.label}: ${p.name}`}>{l.label}</ExternalLink>
+                  {p.links.map((l, i) => (
+                    <ExternalLink
+                      key={l.href}
+                      href={l.href}
+                      label={`${l.label}: ${p.name}`}
+                      className={i === 0 && p.preview ? "project-live" : undefined}
+                    >
+                      {l.label}
+                    </ExternalLink>
                   ))}
                 </p>
               </article>

@@ -35,7 +35,7 @@ a:focus-visible, button:focus-visible {
   html { scroll-behavior: auto; }
 }
 
-/* Inline preview on every card. The wash uses the page background color. */
+/* Below md the preview sits in the card. At md and up it is a popup on the live link. */
 .project-preview {
   position: relative;
   width: min(100%, 17.5rem);
@@ -45,22 +45,41 @@ a:focus-visible, button:focus-visible {
   background: var(--color-ink);
 }
 
-.project-preview::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--color-ink);
-  opacity: 0.38;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
+@media (min-width: 48rem) {
+  .project-card { position: relative; }
 
-.project-card:hover .project-preview::after,
-.project-card:focus-within .project-preview::after {
-  opacity: 0.18;
+  .project-preview {
+    position: absolute;
+    z-index: 2;
+    left: 1.25rem;
+    bottom: 3rem;
+    width: min(17.5rem, calc(100% - 2.5rem));
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    transition: opacity 160ms ease, visibility 0s linear 160ms;
+  }
+
+  .project-card:has(.project-live:hover),
+  .project-card:has(.project-live:focus-visible) {
+    z-index: 15;
+  }
+
+  .project-card:has(.project-live:hover) .project-preview,
+  .project-card:has(.project-live:focus-visible) .project-preview {
+    opacity: 1;
+    visibility: visible;
+    z-index: 16;
+    transition: opacity 160ms ease, visibility 0s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-preview::after { transition: none; }
+  .project-preview,
+  .project-card:has(.project-live:hover) .project-preview,
+  .project-card:has(.project-live:focus-visible) .project-preview {
+    transition: none;
+  }
 }
