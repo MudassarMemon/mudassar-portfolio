@@ -128,9 +128,9 @@ export const projects: Project[] = [
     body: "Full-stack social network built from scratch in two weeks. React, Redux, Rails, PostgreSQL, Active Storage on S3. Use the Demo login on the splash page; the free host can take ~30s to wake up.",
     preview: {
       src: "/previews/officebook.webp",
-      alt: "Officebook splash page with the logo, a login form, and a Demo User link",
+      alt: "Dwight Schrute's Officebook profile with his photo, intro, friends, and a post",
       width: 800,
-      height: 371,
+      height: 440,
     },
     links: [
       { label: "Live demo", href: "https://officebook-1.onrender.com" },
