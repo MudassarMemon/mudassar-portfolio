@@ -37,14 +37,21 @@ a:focus-visible, button:focus-visible {
 
 /* Project cards show the screenshot inline. On a wide screen that can hover,
    the popup's top-right corner sits on the card's top-right corner.
-   Client-site links pop up above the link, and stay image-free everywhere else. */
+   Client-site links pop up above the link, and stay image-free everywhere else.
+   Every preview shares one 16:10 frame; the image covers it from the top. */
 .project-preview {
   position: relative;
   width: min(100%, 17.5rem);
+  aspect-ratio: 16 / 10;
   margin-top: 0.75rem;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
   background: var(--color-ink);
+}
+
+.project-preview img {
+  object-fit: cover;
+  object-position: top;
 }
 
 .preview-anchor > .project-preview { display: none; }

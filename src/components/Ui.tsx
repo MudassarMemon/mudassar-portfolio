@@ -16,7 +16,7 @@ export function SectionHeading({ id, sheet, title }: { id: string; sheet: string
 
 export function ProjectPreview({ preview }: { preview: Preview }) {
   return (
-    <div className="project-preview" style={{ aspectRatio: `${preview.width} / ${preview.height}` }}>
+    <div className="project-preview">
       <Image
         src={preview.src}
         alt={preview.alt}

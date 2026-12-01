@@ -21,8 +21,6 @@ export const profile = {
 export type ProjectPreview = {
   src: string;
   alt: string;
-  width: number;
-  height: number;
 };
 
 export type Sheet = {
@@ -74,8 +72,6 @@ export const work: Sheet[] = [
         preview: {
           src: "/previews/priya-krishna.webp",
           alt: "Priya Krishna homepage, with her portrait in a kitchen and a short bio",
-          width: 800,
-          height: 500,
         },
       },
       {
@@ -84,8 +80,6 @@ export const work: Sheet[] = [
         preview: {
           src: "/previews/aliza-abarbanel.webp",
           alt: "Aliza Abarbanel homepage, with her bio and a portrait outdoors",
-          width: 800,
-          height: 500,
         },
       },
     ],
@@ -129,8 +123,6 @@ export const projects: Project[] = [
     preview: {
       src: "/previews/officebook.webp",
       alt: "Officebook splash page with the logo, a login form, and a Demo User link",
-      width: 800,
-      height: 371,
     },
     links: [
       { label: "Live demo", href: "https://officebook-1.onrender.com" },
@@ -143,8 +135,6 @@ export const projects: Project[] = [
     preview: {
       src: "/previews/tuneup.webp",
       alt: "TuneUp homepage with the headline Tune up with your local musicians",
-      width: 800,
-      height: 448,
     },
     links: [
       { label: "Live demo", href: "https://tuneup-twco.onrender.com" },
@@ -157,8 +147,6 @@ export const projects: Project[] = [
     preview: {
       src: "/previews/pls-mechanical.webp",
       alt: "PLS Mechanical homepage showing heating, cooling, air quality, repair, and commercial HVAC",
-      width: 800,
-      height: 488,
     },
     links: [{ label: "Live site", href: "https://pls-mechanical.vercel.app" }],
   },
@@ -168,8 +156,6 @@ export const projects: Project[] = [
     preview: {
       src: "/previews/bst-visualizer.webp",
       alt: "Binary search tree visualizer with a sample tree and insert, remove, and search controls",
-      width: 800,
-      height: 517,
     },
     links: [
       { label: "Live demo", href: "https://mudassarmemon.github.io/Binary-Search-Tree-Visualizer/" },
