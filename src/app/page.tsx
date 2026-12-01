@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Metadata, ResolvingMetadata } from "next";
 import { ExternalLink, SectionHeading, SheetLabel } from "@/components/Ui";
 import {
   background,
@@ -9,6 +10,23 @@ import {
   skills,
   work,
 } from "@/lib/content";
+
+const shareImage = {
+  url: "https://mudassar-memon.vercel.app/opengraph-image/",
+  width: 1200,
+  height: 630,
+  alt: `${profile.name}. ${profile.headline}`,
+  type: "image/png",
+};
+
+// Restate the image so the preview URL is the one that returns the file directly.
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  const previous = await parent;
+  return {
+    openGraph: { ...previous.openGraph, url: "/", images: [shareImage] },
+    twitter: { ...previous.twitter, images: [shareImage] },
+  };
+}
 
 const hasResume = fs.existsSync(path.join(process.cwd(), "public", profile.resumeFile));
 

@@ -7,15 +7,20 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 
+const siteUrl = "https://mudassar-memon.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: "Mudassar Memon · Full-stack engineer",
   description:
     "Full-stack engineer with a test-automation background. React, Next.js, TypeScript and Playwright. Open to full-stack, SDET and forward-deployed roles.",
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
   openGraph: {
     title: "Mudassar Memon · Full-stack engineer",
     description: "React, Next.js, TypeScript and Playwright. Open to full-stack, SDET and forward-deployed roles.",
     type: "website",
+    url: "/",
   },
 };
 
